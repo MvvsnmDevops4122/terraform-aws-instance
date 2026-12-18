@@ -1,22 +1,23 @@
-# Create an EC2 instance in AWS
+# --------------------------------------------------------
+# Create EC2 Instance
+# --------------------------------------------------------
 resource "aws_instance" "main" {
 
   # AMI ID used to launch the EC2 instance
   ami = data.aws_ami.name.id
 
   # EC2 instance type (e.g., t3.micro)
-  # Value is passed through the input variable
   instance_type = var.instance_type
 
-  # Attach the Security Groups passed through the input variable
+  # Attach Security Groups to the EC2 instance
   vpc_security_group_ids = var.sg_ids
 
-  # Combine EC2-specific tags, common tags, and the Name tag
+  # Merge EC2-specific, common, and Name tags
   tags = merge(
-    var.ec2_tags,       # Tags specific to the EC2 instance
-    local.common_tags,  # Common tags shared across resources
+    var.ec2_tags,
+    local.common_tags,
     {
-      # Dynamically generate the EC2 Name tag
+      # Generate EC2 Name dynamically
       # Example: roboshop-dev-mongodb
       Name = "${var.project}-${var.environment}-${var.component}"
     }
